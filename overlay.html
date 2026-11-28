@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower Third Overlay</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+body.green{background:#00b140}
+.stage{position:fixed;left:0;bottom:0;height:100%;width:1000px;container-type:inline-size;font-family:'Rajdhani','Segoe UI',system-ui,sans-serif}
+.lt{position:absolute;left:0;bottom:2cqw;display:flex;align-items:stretch;font-size:1.9cqw;color:#fff;
+ animation:enter 1s cubic-bezier(.2,.9,.2,1) both, loop 24s linear infinite}
+@keyframes loop{0%,90%{transform:none;opacity:1}93%{transform:translateX(-8cqw);opacity:0}97%{transform:translateX(-8cqw);opacity:0}100%{transform:none;opacity:1}}
+@keyframes enter{from{clip-path:inset(-4cqw 100% -4cqw -4cqw);opacity:0}to{clip-path:inset(-4cqw -4cqw -4cqw -4cqw);opacity:1}}
+.avatar{position:relative;width:8.6cqw;height:8.6cqw;flex:none;margin-right:-1.6cqw;z-index:3;align-self:center}
+.avatar .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd45a,#ff3d81,#6a5cff,#33e1ff,#ffd45a);animation:spin 4s linear infinite;filter:drop-shadow(0 0 1.2cqw #ffd45a99)}
+.avatar .core{position:absolute;inset:.5cqw;border-radius:50%;background:#150f2e;display:grid;place-items:center;font-weight:800;font-size:3.4cqw;color:#ffd45a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.body{display:flex;flex-direction:column;min-width:30cqw}
+.main{position:relative;overflow:hidden;padding:1cqw 2.4cqw 1cqw 3.2cqw;background:linear-gradient(100deg,#1a1240ee,#3a1b7aee);
+ clip-path:polygon(0 0,100% 0,calc(100% - 2cqw) 100%,0 100%);border-top:.25cqw solid #ffd45a}
+.main::after{content:"";position:absolute;top:0;bottom:0;width:6cqw;left:-10cqw;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite 1.2s}
+@keyframes shine{0%{left:-10cqw}40%,100%{left:120%}}
+.name{font-size:3.2cqw;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:.12cqw;text-shadow:0 .2cqw .6cqw #0008;animation:slide .8s .5s both}
+.row{display:flex;gap:1cqw;align-items:center;margin-top:.5cqw;animation:slide .8s .7s both}
+.handle{font-size:1.9cqw;opacity:.92}
+.chip{background:linear-gradient(90deg,#ffd45a,#ff9f3d);color:#2a1500;font-weight:800;font-size:1.45cqw;padding:.15cqw 1cqw;border-radius:99cqw;text-transform:uppercase;letter-spacing:.08cqw}
+@keyframes slide{from{transform:translateX(-3cqw);opacity:0}to{transform:none;opacity:1}}
+.ticker{position:relative;height:3cqw;margin-left:1.4cqw;margin-top:.3cqw;background:#ff3d81;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 1.4cqw) 100%,0 100%);animation:slide .8s .9s both}
+.ticker span{position:absolute;inset:0;display:flex;align-items:center;padding:0 2.4cqw 0 1.6cqw;font-weight:700;font-size:1.65cqw;white-space:nowrap;text-transform:uppercase;letter-spacing:.08cqw;transform:translateY(110%);opacity:0}
+.ticker span.on{animation:tick 4s both}
+@keyframes tick{0%{transform:translateY(110%);opacity:0}10%,85%{transform:none;opacity:1}100%{transform:translateY(-110%);opacity:0}}
+.live{position:absolute;top:-1.6cqw;left:5.4cqw;background:#e11d48;font-size:1.3cqw;font-weight:800;padding:.2cqw .9cqw;border-radius:.5cqw;letter-spacing:.15cqw;display:flex;align-items:center;gap:.5cqw;z-index:4}
+.live i{width:.8cqw;height:.8cqw;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="lt" id="lt">
+    <div class="live"><i></i>LIVE</div>
+    <div class="avatar"><div class="ring"></div><div class="core" id="ini"></div></div>
+    <div class="body">
+      <div class="main">
+        <div class="name" id="name"></div>
+        <div class="row"><span class="handle" id="handle"></span><span class="chip" id="rank"></span></div>
+      </div>
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </div>
+</div>
+<script>
+// ===== UBAH DI SINI =====
+var CFG = {
+  name: 'Ketua_Class',
+  handle: '@Ketua_claas',
+  rank: 'Gaming',
+  ticker: ['Follow dulu bosku','Tap-tap layar buat dukung','Mabar? Komen ID kamu!','Gift Rose = request hero']
+};
+// ========================
+(function(){
+  var q = new URLSearchParams(location.search);
+  if (q.get('name')) CFG.name = q.get('name');
+  if (q.get('handle')) CFG.handle = q.get('handle');
+  if (q.get('rank')) CFG.rank = q.get('rank');
+  if (q.get('ticker')) CFG.ticker = q.get('ticker').split('|');
+  if (q.get('bg') === 'green') document.body.className = 'green';
+
+  var $ = function(i){ return document.getElementById(i); };
+  var p = CFG.name.trim().split(/\s+/);
+  $('ini').textContent = ((p[0]||'?')[0] + (p[1] ? p[1][0] : (p[0]||'?')[1] || '')).toUpperCase();
+  $('name').textContent = CFG.name;
+  $('handle').textContent = CFG.handle;
+  $('rank').textContent = CFG.rank;
+
+  var t = $('ticker');
+  CFG.ticker.forEach(function(s){ var e = document.createElement('span'); e.textContent = s.trim(); t.appendChild(e); });
+  var spans = t.children, idx = 0;
+  function show(){
+    for (var i = 0; i < spans.length; i++) spans[i].classList.remove('on');
+    void t.offsetWidth;
+    spans[idx % spans.length].classList.add('on'); idx++;
+  }
+  setTimeout(show, 1500); setInterval(show, 4000);
+
+  // Skalakan otomatis agar lower third memenuhi lebar jendela/source
+  function fit(){
+    var s = $('stage'), lt = $('lt');
+    s.style.width = '1000px';
+    var f = lt.offsetWidth / 1000;
+    var target = window.innerWidth * 0.96;
+    s.style.width = (target / f) + 'px';
+    s.style.left = (window.innerWidth * 0.02) + 'px';
+  }
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
