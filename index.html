@@ -2,34 +2,19 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lower Third MLBB Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower Third Overlay</title>
 <style>
-:root{--bg:#f3f1fa;--fg:#1b1730;--card:#fff;--line:#d8d3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111f;--fg:#ece9fa;--card:#1e1a30;--line:#352f52}}
-:root[data-theme="dark"]{--bg:#14111f;--fg:#ece9fa;--card:#1e1a30;--line:#352f52}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'Rajdhani','Segoe UI',system-ui,sans-serif;padding:16px}
-h1{font-size:20px;margin:0 0 4px}
-p.sub{margin:0 0 12px;opacity:.75;font-size:14px}
-.wrap{max-width:960px;margin:0 auto}
-/* STAGE */
-.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);container-type:inline-size;
- background:radial-gradient(circle at 70% 30%,#3b2a7a 0,#14102b 55%,#07050f 100%)}
-.stage.green{background:#00b140}
-.stage.clear{background:repeating-conic-gradient(#8884 0 25%,#0000 0 50%) 0 0/24px 24px}
-.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0006);pointer-events:none;opacity:var(--game,1)}
-.stage.green::before,.stage.clear::before{display:none}
-/* LOWER THIRD (ukuran relatif terhadap lebar stage) */
-.lt{position:absolute;left:3cqw;bottom:5cqw;display:flex;align-items:stretch;font-size:1.9cqw;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+body.green{background:#00b140}
+.stage{position:fixed;left:0;bottom:0;height:100%;width:1000px;container-type:inline-size;font-family:'Rajdhani','Segoe UI',system-ui,sans-serif}
+.lt{position:absolute;left:0;bottom:2cqw;display:flex;align-items:stretch;font-size:1.9cqw;color:#fff;
  animation:enter 1s cubic-bezier(.2,.9,.2,1) both, loop 24s linear infinite}
-.lt.hide{display:none}
 @keyframes loop{0%,90%{transform:none;opacity:1}93%{transform:translateX(-8cqw);opacity:0}97%{transform:translateX(-8cqw);opacity:0}100%{transform:none;opacity:1}}
 @keyframes enter{from{clip-path:inset(-4cqw 100% -4cqw -4cqw);opacity:0}to{clip-path:inset(-4cqw -4cqw -4cqw -4cqw);opacity:1}}
 .avatar{position:relative;width:8.6cqw;height:8.6cqw;flex:none;margin-right:-1.6cqw;z-index:3;align-self:center}
 .avatar .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd45a,#ff3d81,#6a5cff,#33e1ff,#ffd45a);animation:spin 4s linear infinite;filter:drop-shadow(0 0 1.2cqw #ffd45a99)}
-.avatar .core{position:absolute;inset:.5cqw;border-radius:50%;background:#150f2e;display:grid;place-items:center;font-weight:800;font-size:3.4cqw;color:#ffd45a;letter-spacing:.05cqw}
+.avatar .core{position:absolute;inset:.5cqw;border-radius:50%;background:#150f2e;display:grid;place-items:center;font-weight:800;font-size:3.4cqw;color:#ffd45a}
 @keyframes spin{to{transform:rotate(360deg)}}
 .body{display:flex;flex-direction:column;min-width:30cqw}
 .main{position:relative;overflow:hidden;padding:1cqw 2.4cqw 1cqw 3.2cqw;background:linear-gradient(100deg,#1a1240ee,#3a1b7aee);
@@ -48,89 +33,69 @@ p.sub{margin:0 0 12px;opacity:.75;font-size:14px}
 .live{position:absolute;top:-1.6cqw;left:5.4cqw;background:#e11d48;font-size:1.3cqw;font-weight:800;padding:.2cqw .9cqw;border-radius:.5cqw;letter-spacing:.15cqw;display:flex;align-items:center;gap:.5cqw;z-index:4}
 .live i{width:.8cqw;height:.8cqw;border-radius:50%;background:#fff;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
-/* PANEL */
-.panel{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-label{display:flex;flex-direction:column;font-size:12px;gap:4px;font-weight:600}
-input,select,button{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-button{cursor:pointer;background:#6a5cff;color:#fff;border:0;font-weight:700}
-.tips{margin:14px 0 0;padding-left:18px;font-size:13px;opacity:.85;line-height:1.5}
-body.ov{padding:0;background:transparent;overflow:hidden}
-body.ovg{background:#00b140}
-body.ov h1,body.ov p.sub,body.ov .panel,body.ov .tips{display:none}
-body.ov .wrap{max-width:none}
-body.ov .stage{border:0;border-radius:0;background:transparent}
-body.ovg .stage{background:#00b140}
-body.ov .stage::before{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Lower Third Live MLBB</h1>
-  <p class="sub">Ubah teks di bawah, lalu pakai di TikTok LIVE Studio.</p>
-
-  <div class="stage" id="stage">
-    <div class="lt" id="lt">
-      <div class="live"><i></i>LIVE</div>
-      <div class="avatar"><div class="ring"></div><div class="core" id="ini">KE</div></div>
-      <div class="body">
-        <div class="main">
-          <div class="name" id="name">Ketua_Class</div>
-          <div class="row"><span class="handle" id="handle">@Ketua_claas</span><span class="chip" id="rank">Gaming</span></div>
-        </div>
-        <div class="ticker" id="ticker"></div>
+<div class="stage" id="stage">
+  <div class="lt" id="lt">
+    <div class="live"><i></i>LIVE</div>
+    <div class="avatar"><div class="ring"></div><div class="core" id="ini"></div></div>
+    <div class="body">
+      <div class="main">
+        <div class="name" id="name"></div>
+        <div class="row"><span class="handle" id="handle"></span><span class="chip" id="rank"></span></div>
       </div>
+      <div class="ticker" id="ticker"></div>
     </div>
   </div>
-
-  <div class="panel">
-    <label>Nama<input id="iName" value="Ketua_Class"></label>
-    <label>Username TikTok<input id="iHandle" value="@Ketua_claas"></label>
-    <label>Rank / Label<input id="iRank" value="Gaming"></label>
-    <label>Teks berjalan (pisahkan dengan |)<input id="iTick" value="Follow dulu bosku|Tap-tap layar buat dukung|Mabar? Komen ID kamu!|Gift Rose = request hero"></label>
-    <label>Latar pratinjau
-      <select id="iBg"><option value="">Game (pratinjau)</option><option value="green">Hijau (chroma key)</option><option value="clear">Kotak-kotak (transparan)</option></select>
-    </label>
-    <label>&nbsp;<button id="replay">Putar ulang animasi</button></label>
-  </div>
-
-  <ul class="tips">
-    <li>Untuk TikTok LIVE Studio, pakai <b>Add source → Link</b> dengan alamat halaman ini ditambah <b>#overlay</b> (latar transparan) atau <b>#overlay-green</b> (latar hijau). Halaman harus dibagikan (Share) dulu.</li>
-    <li>Animasi masuk, berkilau, teks berganti tiap 4 detik, lalu keluar dan masuk lagi setiap 24 detik.</li>
-    <li>Letakkan di bagian bawah kiri agar tidak menutup tombol skill dan peta MLBB.</li>
-  </ul>
 </div>
-
 <script>
+// ===== UBAH DI SINI =====
+var CFG = {
+  name: 'Ketua_Class',
+  handle: '@Ketua_claas',
+  rank: 'Gaming',
+  ticker: ['Follow dulu bosku','Tap-tap layar buat dukung','Mabar? Komen ID kamu!','Gift Rose = request hero']
+};
+// ========================
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var timer=null,idx=0;
-  function initials(s){var p=s.trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0]||'?')[1]||'')).toUpperCase()}
-  function build(){
-    var items=$('iTick').value.split('|').map(function(s){return s.trim()}).filter(Boolean);
-    if(!items.length)items=['LIVE MLBB'];
-    var t=$('ticker');t.innerHTML='';
-    items.forEach(function(s){var e=document.createElement('span');e.textContent=s;t.appendChild(e)});
-    idx=0;clearInterval(timer);
-    var spans=t.children;
-    function show(){for(var i=0;i<spans.length;i++)spans[i].classList.remove('on');
-      void t.offsetWidth;spans[idx%spans.length].classList.add('on');idx++}
-    setTimeout(show,1500);
-    timer=setInterval(show,4000);
+  var q = new URLSearchParams(location.search);
+  if (q.get('name')) CFG.name = q.get('name');
+  if (q.get('handle')) CFG.handle = q.get('handle');
+  if (q.get('rank')) CFG.rank = q.get('rank');
+  if (q.get('ticker')) CFG.ticker = q.get('ticker').split('|');
+  if (q.get('bg') === 'green') document.body.className = 'green';
+
+  var $ = function(i){ return document.getElementById(i); };
+  var p = CFG.name.trim().split(/\s+/);
+  $('ini').textContent = ((p[0]||'?')[0] + (p[1] ? p[1][0] : (p[0]||'?')[1] || '')).toUpperCase();
+  $('name').textContent = CFG.name;
+  $('handle').textContent = CFG.handle;
+  $('rank').textContent = CFG.rank;
+
+  var t = $('ticker');
+  CFG.ticker.forEach(function(s){ var e = document.createElement('span'); e.textContent = s.trim(); t.appendChild(e); });
+  var spans = t.children, idx = 0;
+  function show(){
+    for (var i = 0; i < spans.length; i++) spans[i].classList.remove('on');
+    void t.offsetWidth;
+    spans[idx % spans.length].classList.add('on'); idx++;
   }
-  function sync(){
-    $('name').textContent=$('iName').value;
-    $('handle').textContent=$('iHandle').value;
-    $('rank').textContent=$('iRank').value;
-    $('ini').textContent=initials($('iName').value);
+  setTimeout(show, 1500); setInterval(show, 4000);
+
+  // Skalakan otomatis agar lower third memenuhi lebar jendela/source
+  function fit(){
+    var s = $('stage'), lt = $('lt');
+    s.style.width = '1000px';
+    var f = lt.offsetWidth / 1000;
+    var target = window.innerWidth * 0.96;
+    s.style.width = (target / f) + 'px';
+    s.style.left = (window.innerWidth * 0.02) + 'px';
   }
-  function replay(){var l=$('lt');l.style.animation='none';void l.offsetWidth;l.style.animation='';build()}
-  ['iName','iHandle','iRank'].forEach(function(i){$(i).addEventListener('input',sync)});
-  $('iTick').addEventListener('change',build);
-  $('iBg').addEventListener('change',function(){$('stage').className='stage '+this.value});
-  $('replay').addEventListener('click',replay);
-  function applyHash(){var h=location.hash.replace('#','');var b=document.body;b.classList.toggle('ov',h==='overlay'||h==='overlay-green');b.classList.toggle('ovg',h==='overlay-green')}
-  window.addEventListener('hashchange',applyHash);applyHash();
-  sync();build();
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
